@@ -37,6 +37,7 @@ spec:
       exclusive: false
 
     # === IPAM & Routing ===
+    devices: enp1s0+
     ipam:
       mode: kubernetes
     ipv4NativeRoutingCIDR: 10.42.0.0/16
