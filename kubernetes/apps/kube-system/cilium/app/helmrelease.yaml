@@ -32,6 +32,10 @@ spec:
         enabled: false
       hostRoot: /sys/fs/cgroup
 
+    # === CNI ===
+    cni:
+      exclusive: false
+
     # === IPAM & Routing ===
     ipam:
       mode: kubernetes
