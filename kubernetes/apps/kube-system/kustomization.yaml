@@ -5,6 +5,7 @@ namespace: kube-system
 resources:
   - ./namespace.yaml
   - ./cilium/ks.yaml
+  - ./multus/ks.yaml
   - ./nvidia-device-plugin/ks.yaml
 components:
   - ../../components/substitutions
