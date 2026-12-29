@@ -1,0 +1,182 @@
+/* Inks of the inline drawings: flow diagrams, isometric scenes and Mermaid (.pele).
+   The short classes (.s, .ft, .w…) are written by lib/drawings and FlowDiagram. */
+.pc-iso,
+.pc-flow,
+.pele {
+  --d-field: var(--paper);
+  --d-ink: var(--blueprint-ink);
+  --d-muted: var(--ink-muted);
+  --d-top: var(--paper-raised);
+  --d-left: var(--blueprint-wash);
+  --d-right: var(--blueprint-tint);
+  --d-accent: var(--blueprint);
+  --d-on-accent: var(--on-blueprint);
+  --d-grid: var(--grid);
+  --d-tint: var(--blueprint-tint);
+  --d-danger: var(--signal-danger);
+  --d-series-2: color-mix(in oklab, var(--blueprint-ink), var(--ink) 60%);
+  --d-series-3: var(--ink-faint);
+  --d-series-4: var(--ink);
+}
+
+.dark :is(.pc-iso, .pc-flow, .pele) {
+  --d-series-2: color-mix(in oklab, var(--blueprint-ink), var(--paper) 25%);
+}
+
+[data-plate='blueprint'] :is(.pc-iso, .pc-flow, .pele) {
+  --d-field: var(--blueprint);
+  --d-ink: var(--on-blueprint);
+  --d-muted: var(--on-blueprint-muted);
+  --d-top: var(--blueprint-raised);
+  --d-left: var(--blueprint-side);
+  --d-right: var(--blueprint);
+  --d-accent: var(--on-blueprint);
+  --d-on-accent: var(--blueprint);
+  --d-grid: var(--blueprint-grid);
+  --d-tint: color-mix(in srgb, var(--on-blueprint) 15%, var(--blueprint));
+  --d-danger: var(--on-blueprint); /* red cannot be read on blue: keep critical tasks on paper */
+  --d-series-2: color-mix(in oklab, var(--on-blueprint), var(--blueprint) 18%);
+  --d-series-3: color-mix(in oklab, var(--on-blueprint), var(--blueprint) 30%);
+  --d-series-4: var(--on-blueprint-muted);
+}
+
+/* --------------------------------------------------------- isometric scenes */
+.pc-iso .s {
+  fill: none;
+  stroke: var(--d-ink);
+  stroke-width: var(--stroke-line);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.pc-iso .ft { fill: var(--d-top); }
+.pc-iso .fl { fill: var(--d-left); }
+.pc-iso .fr { fill: var(--d-right); }
+.pc-iso .fa { fill: var(--d-accent); }
+.pc-iso .fo { fill: var(--d-on-accent); }
+.pc-iso .so { stroke: var(--d-on-accent); }
+.pc-iso .k { fill: var(--d-ink); stroke: none; }
+.pc-iso .d { stroke-dasharray: var(--stroke-dash); }
+.pc-iso .g { stroke: var(--d-grid); stroke-width: var(--stroke-hair); }
+.pc-iso .p { fill: none; stroke: var(--d-ink); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+
+.pc-iso .t,
+.pc-flow .zl {
+  font: 500 10px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--d-muted);
+}
+
+/* ------------------------------------------------------------ flow diagrams */
+.pc-flow .n { rx: 6px; fill: var(--d-top); stroke: var(--d-ink); stroke-width: var(--stroke-line); }
+.pc-flow .n.on { fill: var(--d-accent); }
+.pc-flow .i { fill: none; stroke: var(--d-ink); stroke-width: var(--stroke-line); stroke-linecap: round; stroke-linejoin: round; }
+.pc-flow .i.on { stroke: var(--d-on-accent); }
+.pc-flow .w { fill: none; stroke: var(--d-ink); stroke-width: var(--stroke-line); stroke-linejoin: round; }
+.pc-flow .w.b { stroke-width: var(--stroke-bold); }
+.pc-flow .w.d { stroke-dasharray: 1 5; stroke-linecap: round; stroke-width: var(--stroke-bold); }
+.pc-flow .z { fill: none; stroke: var(--d-ink); stroke-width: var(--stroke-hair); stroke-dasharray: var(--stroke-dash); }
+.pc-flow .j { fill: var(--d-ink); }
+.pc-flow .t { font: 400 12px var(--font-mono); fill: var(--d-ink); text-anchor: middle; }
+.pc-flow .t.m { font-size: 11px; fill: var(--d-muted); }
+
+/* ---------------------------------------------------------------- Mermaid
+   Only the variables and the classes that Pele documents: https://pele.run/theming
+   `data-diagram` is the kind of diagram, written by components/mdx/mermaid.tsx.
+
+   What the inks mean, in every kind of diagram:
+   outline  a thing            tint    a heading, or what is running
+   solid    the subject        muted   a note, a label on a wire
+   dashed   a group            dotted  a wire that goes back or is optional
+   red      critical only */
+.pele {
+  margin-top: 32px; /* only outside a figure, which sets its own */
+  stroke-width: var(--stroke-line);
+  --pele-font: var(--font-mono);
+  --pele-font-mono: var(--font-mono);
+  --pele-title-weight: 500;
+  --pele-heading-weight: 500;
+  --pele-bg: var(--d-field);
+  --pele-fg: var(--d-ink);
+  --pele-muted: var(--d-muted);
+  --pele-line: var(--d-ink);
+  --pele-surface: var(--d-top);
+  --pele-surface-alt: var(--d-left);
+  --pele-border: var(--d-ink);
+  --pele-accent: var(--d-ink);
+  --pele-critical: var(--d-danger);
+  --pele-radius: 6px;
+  /* lines: one blue and its neighbours, then they repeat */
+  --pele-series-1: var(--d-ink);
+  --pele-series-2: var(--d-series-2);
+  --pele-series-3: var(--d-series-3);
+  --pele-series-4: var(--d-series-4);
+  --pele-series-5: var(--d-ink);
+  --pele-series-6: var(--d-series-2);
+  --pele-series-7: var(--d-series-3);
+  --pele-series-8: var(--d-series-4);
+}
+
+/* here the colors would not mean anything: one is enough */
+:is([data-diagram='gitGraph'], [data-diagram='mindmap']) .pele {
+  --pele-surface: var(--d-tint);
+  --pele-series-2: var(--d-ink);
+  --pele-series-3: var(--d-ink);
+  --pele-series-4: var(--d-ink);
+  --pele-series-6: var(--d-ink);
+  --pele-series-7: var(--d-ink);
+  --pele-series-8: var(--d-ink);
+}
+
+/* areas: tints of the same blue, never two alike side by side.
+   Pele draws their outline and their text with the background color */
+[data-diagram='pie'] .pele {
+  --pele-bg: var(--d-ink);
+  --pele-series-1: color-mix(in srgb, var(--d-ink) 25%, var(--d-field));
+  --pele-series-2: color-mix(in srgb, var(--d-ink) 14%, var(--d-field));
+  --pele-series-3: color-mix(in srgb, var(--d-ink) 6%, var(--d-field));
+  --pele-series-4: color-mix(in srgb, var(--d-muted) 25%, var(--d-field));
+  --pele-series-5: color-mix(in srgb, var(--d-ink) 20%, var(--d-field));
+  --pele-series-6: color-mix(in srgb, var(--d-ink) 10%, var(--d-field));
+  --pele-series-7: color-mix(in srgb, var(--d-ink) 3%, var(--d-field));
+  --pele-series-8: color-mix(in srgb, var(--d-muted) 12%, var(--d-field));
+}
+
+[data-diagram='timeline'] .pele {
+  --timeline: color-mix(in srgb, var(--d-ink) 25%, var(--d-field));
+  --pele-bg: var(--d-ink);
+  --pele-series-1: var(--timeline);
+  --pele-series-2: var(--timeline);
+  --pele-series-3: var(--timeline);
+  --pele-series-4: var(--timeline);
+  --pele-series-5: var(--timeline);
+  --pele-series-6: var(--timeline);
+  --pele-series-7: var(--timeline);
+  --pele-series-8: var(--timeline);
+}
+
+/* the lines of the scale */
+[data-diagram='xychart'] .pele {
+  --pele-surface-alt: color-mix(in srgb, var(--d-muted) 35%, var(--d-field));
+}
+
+/* `class name active`: the shape is what is neither the label nor the icon */
+.pele-node.active > :not(.pele-label, .pele-icon) { fill: var(--d-accent); }
+.pele-node.active .pele-icon { color: var(--d-on-accent); }
+.pele-node.active:not(:has(.pele-icon)) .pele-label { fill: var(--d-on-accent); }
+
+/* inside the icon there is the markup of Lucide */
+.pele-icon * { stroke-width: var(--stroke-line); }
+
+/* open arrowheads, where the markers are arrows */
+:is([data-diagram='flowchart'], [data-diagram='architecture'], [data-diagram='sequence'], [data-diagram='state'], [data-diagram='timeline']) .pele-marker {
+  fill: var(--d-field);
+  stroke: var(--d-ink);
+}
+
+.pele-edge-label { fill: var(--d-muted); }
+
+/* groups */
+.pele-cluster > :not(.pele-cluster-label) { fill: none; stroke-width: var(--stroke-hair); stroke-dasharray: var(--stroke-dash); }
+.pele-cluster-label { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--d-muted); }

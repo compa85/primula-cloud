@@ -1,0 +1,283 @@
+/* The Primula Cloud components and a few touches to the layout. */
+
+/* ------------------------------------------------------------------- figure */
+.pc-figure {
+  border: 1px solid var(--line);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-position: -1px -1px;
+  background-size: var(--grid-unit) var(--grid-unit);
+  position: relative;
+  margin: 32px 0;
+  counter-increment: pc-fig;
+}
+
+/* registration marks at the four corners */
+.pc-figure::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  --x: linear-gradient(var(--line-strong), var(--line-strong));
+  background:
+    var(--x) left 0 top 5px / 11px 1px no-repeat,
+    var(--x) left 5px top 0 / 1px 11px no-repeat,
+    var(--x) right 0 top 5px / 11px 1px no-repeat,
+    var(--x) right 5px top 0 / 1px 11px no-repeat,
+    var(--x) left 0 bottom 5px / 11px 1px no-repeat,
+    var(--x) left 5px bottom 0 / 1px 11px no-repeat,
+    var(--x) right 0 bottom 5px / 11px 1px no-repeat,
+    var(--x) right 5px bottom 0 / 1px 11px no-repeat;
+}
+
+/* a drawing wider than the screen fades on the right until you scroll to its end */
+@property --more {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes pc-more {
+  from {
+    --more: calc(2 * var(--grid-unit));
+  }
+}
+
+.pc-figure__stage {
+  overflow-x: auto;
+  padding: 32px;
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--more)), transparent);
+  animation: pc-more linear both;
+  animation-timeline: scroll(self inline);
+}
+
+/* the fade would also hide the focus ring of the stage, so the figure shows it */
+.pc-figure__stage:focus-visible {
+  outline: none;
+}
+
+.pc-figure:has(> .pc-figure__stage:focus-visible) {
+  outline: 2px solid var(--blueprint-ink);
+  outline-offset: 2px;
+}
+
+/* leaves 320px on a phone, the width Mermaid diagrams are laid out for */
+@media (width < 640px) {
+  .pc-figure__stage {
+    padding: 24px 16px;
+  }
+}
+
+.pc-figure__stage :is(svg, img) {
+  display: block;
+  margin: 0 auto;
+}
+
+/* photos adapt to the width; drawings have small text, so they scroll */
+.pc-figure__stage img {
+  max-width: 100%;
+  height: auto;
+}
+
+.pc-figure__stage img[src$='.svg'] {
+  min-width: 640px;
+}
+
+.pc-figure figcaption {
+  padding: 8px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink-muted);
+}
+
+.pc-figure figcaption::before {
+  content: 'FIG. ' counter(pc-fig, decimal-leading-zero);
+  margin-right: 16px;
+  font: 500 11px/22px var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--blueprint-ink);
+}
+
+/* blueprint plate: the same in both themes */
+.pc-figure[data-plate='blueprint'] {
+  border-color: var(--blueprint);
+  background-color: var(--blueprint);
+  background-image:
+    linear-gradient(var(--blueprint-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--blueprint-grid) 1px, transparent 1px);
+  print-color-adjust: exact; /* without the field the white lines would disappear */
+}
+
+/* ----------------------------------------------------------------- callouts */
+.pc-callout {
+  --tone: var(--blueprint-ink);
+  position: relative;
+  margin: 32px 0;
+  padding: 24px 24px 16px;
+  border: 1px solid var(--line-strong);
+}
+
+.pc-callout > * {
+  margin: 8px 0 0;
+}
+
+.pc-callout > .pc-callout__label {
+  position: absolute;
+  top: -9px;
+  left: 16px;
+  margin: 0;
+  padding: 0 8px;
+  background: var(--paper);
+  font: 500 11px/16px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tone);
+}
+
+.pc-callout > .pc-callout__label + * {
+  margin-top: 0;
+}
+
+.pc-callout__label::before {
+  content: '[ ';
+}
+
+.pc-callout__label::after {
+  content: ' ]';
+}
+
+.pc-callout[data-kind='important'] {
+  border-color: var(--blueprint-ink);
+  background: var(--blueprint-veil);
+}
+
+.pc-callout[data-kind='warning'] {
+  --tone: var(--on-primula);
+  border-style: dashed;
+  border-color: var(--signal-warn);
+}
+
+.pc-callout[data-kind='warning'] > .pc-callout__label {
+  border-radius: 2px;
+  background: var(--primula);
+}
+
+.pc-callout[data-kind='danger'] {
+  --tone: var(--signal-danger);
+  border-color: var(--signal-danger);
+}
+
+.pc-callout[data-kind='todo'] {
+  --tone: var(--ink-faint);
+  border-style: dashed;
+}
+
+/* ------------------------------------------------------------------- status */
+.pc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 13px/20px var(--font-mono);
+  white-space: nowrap;
+}
+
+/* the same square for every status: only the fill changes */
+.pc-status::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--ink);
+}
+
+.pc-status[data-status='production']::before {
+  background: var(--signal-ok);
+}
+
+.pc-status[data-status='testing']::before {
+  background: var(--primula);
+}
+
+.pc-status[data-status='offline']::before {
+  background: var(--signal-danger);
+}
+
+/* -------------------------------------------------------------- title block */
+.pc-title-block {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.pc-title-block > div {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 12px;
+  background: var(--paper-raised);
+}
+
+.pc-title-block dt {
+  font: 500 11px/16px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.pc-title-block dd {
+  overflow: hidden;
+  font: 400 13px/20px var(--font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------- navigation */
+.pc-wordmark {
+  font: 600 18px/24px var(--font-sans);
+  letter-spacing: -0.02em;
+  color: var(--blueprint-ink);
+}
+
+.pc-wordmark > span {
+  color: var(--blueprint-soft);
+}
+
+.pc-nav-group {
+  margin: 24px 0 8px;
+  padding: 0 8px;
+  font: 500 11px/16px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.pc-nav-num {
+  flex: none;
+  font: 500 11px/22px var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+/* notch on the active item; Fumadocs allows styling by `id` and `data-` attribute,
+   but they can change in a major version, so check these rules after an upgrade:
+   https://www.fumadocs.dev/docs/next/guides/customize-ui#css */
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active='true'] {
+  box-shadow: inset 2px 0 0 var(--blueprint-ink);
+}
+
+#nd-subnav {
+  background-color: var(--paper);
+}
+
+#toc-title {
+  font: 500 11px/16px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

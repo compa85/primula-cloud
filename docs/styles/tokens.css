@@ -1,0 +1,65 @@
+/* The values of the design system. Everything else uses them by name.
+   The two themes are paper (default) and night. */
+:root {
+  --paper: #f4f4f1;
+  --paper-raised: #fbfbf9;
+  --paper-sunken: #eaeae7;
+  --paper-hover: #e4e4e0; /* under the pointer; blue is for what is selected */
+  --ink: #13151b;
+  --ink-muted: #555a68;
+  --ink-faint: #666a75;
+  --line: #d6d6d1;
+  --line-strong: #888883;
+  --grid: #1a3cff12;
+
+  /* a single blue: solid for fields, `ink` for text and lines */
+  --blueprint: #1a3cff;
+  --blueprint-ink: #1a3cff;
+  --blueprint-soft: #7f93ff; /* only for the second half of the site name: too light for text */
+  --blueprint-tint: #dfe5ff;
+  --blueprint-wash: #eef1ff;
+  --blueprint-veil: color-mix(in srgb, var(--blueprint-ink) 10%, transparent); /* same as the active menu item */
+  --on-blueprint: #ffffff;
+  --on-blueprint-muted: #d3daff;
+  --blueprint-grid: #ffffff24;
+  --blueprint-raised: #3552ff; /* faces of a drawing on the blue background */
+  --blueprint-side: #2443ff;
+
+  /* highlighter: never a text color */
+  --primula: #ffd54a;
+  --on-primula: #13151b;
+
+  --signal-ok: #006b76;
+  --signal-warn: #7d5400;
+  --signal-danger: #b92a17;
+
+  --grid-unit: 24px;
+  --grid-minor: 8px;
+
+  --stroke-hair: 1px;
+  --stroke-line: 1.25px;
+  --stroke-bold: 2px;
+  --stroke-dash: 4 4;
+}
+
+.dark {
+  --paper: #0a0c12;
+  --paper-raised: #11141c;
+  --paper-sunken: #06070b;
+  --paper-hover: #1c212d;
+  --ink: #eceef3;
+  --ink-muted: #a0a6b4;
+  --ink-faint: #868c9b;
+  --line: #222632;
+  --line-strong: #5e6477;
+  --grid: #93a5ff12;
+
+  --blueprint-ink: #93a5ff;
+  --blueprint-soft: #d3daff;
+  --blueprint-tint: #1a2350;
+  --blueprint-wash: #121732;
+
+  --signal-ok: #56cfd9;
+  --signal-warn: #ffd54a;
+  --signal-danger: #ff907b;
+}

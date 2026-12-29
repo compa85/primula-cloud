@@ -1,0 +1,353 @@
+/* The markdown. `.pc-doc` is the class the page passes to DocsBody. */
+.pc-title {
+  font: 500 44px/48px var(--font-sans);
+  letter-spacing: -0.03em;
+  color: var(--blueprint-ink);
+  text-wrap: balance;
+}
+
+.pc-lead {
+  margin: 0;
+  font-size: 19px;
+  line-height: 30px;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+.pc-doc {
+  counter-reset: pc-sec pc-fig;
+  margin-top: 16px; /* on top of the gap of the page, to set the text apart from the lead */
+  font-size: 16px;
+  line-height: 27px;
+}
+
+.pc-doc p {
+  text-wrap: pretty;
+}
+
+/* ----------------------------------------------------------------- headings */
+.pc-doc > h2 {
+  position: relative;
+  display: block;
+  margin: 48px 0 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font: 500 28px/34px var(--font-sans);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  counter-increment: pc-sec;
+}
+
+.pc-doc > h2::before {
+  content: '[ ' counter(pc-sec, decimal-leading-zero) ' ]';
+  display: block;
+  margin-bottom: 8px;
+  font: 500 11px/16px var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--blueprint-ink);
+}
+
+/* registration mark where the section starts */
+.pc-doc > h2::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 11px;
+  height: 11px;
+  background:
+    linear-gradient(var(--line-strong), var(--line-strong)) center / 100% 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) center / 1px 100% no-repeat;
+}
+
+.pc-doc > h3 {
+  margin: 32px 0 12px;
+  font: 500 20px/28px var(--font-sans);
+  letter-spacing: -0.01em;
+}
+
+.pc-doc > h4 {
+  margin: 24px 0 8px;
+  font: 600 16px/24px var(--font-sans);
+}
+
+/* -------------------------------------------------------------------- links */
+.pc-doc a:not([data-card], :where(.not-prose *)) {
+  font-weight: inherit;
+  color: var(--blueprint-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.pc-doc a:not([data-card], :where(.not-prose *)):hover {
+  opacity: 1;
+  text-decoration-thickness: 2px;
+}
+
+/* links that leave the site carry an arrow: that is where the details are */
+.pc-doc a[href^='http']:not([data-card], :where(.not-prose *))::after {
+  content: '';
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-left: 0.25em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 1H9v6.5M9 1L1 9' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* -------------------------------------------------------------- inline text */
+.pc-doc mark {
+  padding: 0 3px;
+  border-radius: 2px;
+  background: var(--primula);
+  color: var(--on-primula);
+}
+
+.pc-doc :not(pre) > code:not(:where(.not-prose *)) {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper-raised);
+  font: 400 0.84em var(--font-mono);
+}
+
+.pc-doc kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 2px;
+  background: var(--paper-raised);
+  box-shadow: none;
+  font: 500 0.78em var(--font-mono);
+}
+
+/* -------------------------------------------------------------------- lists */
+.pc-doc :is(ul, ol):not(:where(.not-prose *)) {
+  padding: 0;
+  list-style: none;
+}
+
+.pc-doc li:not(:where(.not-prose *)) {
+  position: relative;
+  margin: 8px 0 0;
+  padding-left: 24px;
+}
+
+.pc-doc ul > li:not(:where(.not-prose *))::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 11px;
+  width: 5px;
+  height: 5px;
+  background: var(--blueprint-ink);
+}
+
+.pc-doc ol:not(:where(.not-prose *)) {
+  counter-reset: pc-li;
+}
+
+.pc-doc ol > li:not(:where(.not-prose *)) {
+  padding-left: 32px;
+  counter-increment: pc-li;
+}
+
+.pc-doc ol > li:not(:where(.not-prose *))::before {
+  content: counter(pc-li, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font: 500 11px/27px var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--blueprint-ink);
+}
+
+/* task lists: `- [ ] item` */
+.pc-doc .task-list-item::before {
+  content: none;
+}
+
+.pc-doc .task-list-item > input[type='checkbox'] {
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  appearance: none;
+  border: 1px solid var(--ink-muted);
+  background: var(--paper-raised);
+}
+
+.pc-doc .task-list-item > input[type='checkbox']:checked {
+  border-color: var(--blueprint-ink);
+  background: var(--blueprint-ink);
+  box-shadow: inset 0 0 0 2px var(--paper-raised);
+}
+
+/* ----------------------------------------------------------- quote, divider */
+.pc-doc blockquote {
+  position: relative;
+  padding-left: 32px;
+  border: 0;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.pc-doc blockquote::before {
+  content: '//';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font: 500 13px/27px var(--font-mono);
+  color: var(--blueprint-ink);
+}
+
+.pc-doc blockquote p::before,
+.pc-doc blockquote p::after {
+  content: none;
+}
+
+.pc-doc hr {
+  height: 16px;
+  margin: 48px 0 0;
+  border: 0;
+  border-block: 1px solid var(--line);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--line) 0 1px,
+    transparent 1px var(--grid-minor)
+  );
+}
+
+/* ------------------------------------------------------------------- tables */
+.pc-doc table:not(:where(.not-prose *)) {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  border-collapse: collapse;
+  background: none;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.pc-doc :is(th, td):not(:where(.not-prose *)) {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.pc-doc th:not(:where(.not-prose *)) {
+  background: var(--paper-sunken);
+  font: 500 11px/22px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-muted);
+}
+
+.pc-doc td:not(:where(.not-prose *)) {
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-doc td > code:not(:where(.not-prose *)) {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 400 13px/22px var(--font-mono);
+}
+
+.pc-doc tbody tr:hover td {
+  background: var(--paper-hover);
+}
+
+/* --------------------------------------------------------------------- code */
+.pc-doc > .pc-code {
+  margin: 24px 0;
+}
+
+.pc-code__text {
+  font: 400 13.5px/22px var(--font-mono);
+}
+
+.pc-code__lang {
+  font: 500 11px/16px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.pc-code__lang::before {
+  content: '[ ';
+}
+
+.pc-code__lang::after {
+  content: ' ]';
+}
+
+/* ---------------------------------------------------------- further reading */
+/* the external sources: `## Further reading` followed by a list */
+.pc-doc > #further-reading + ul {
+  max-width: none;
+  margin-top: 24px;
+  border-bottom: 1px solid var(--line);
+  counter-reset: pc-ref;
+}
+
+.pc-doc > #further-reading + ul > li {
+  margin: 0;
+  padding: 12px 32px 12px 48px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink-muted);
+  counter-increment: pc-ref;
+}
+
+.pc-doc > #further-reading + ul > li:hover {
+  background: var(--paper-hover);
+}
+
+.pc-doc > #further-reading + ul > li::before {
+  content: counter(pc-ref, decimal-leading-zero);
+  left: 12px;
+  top: 12px;
+  width: auto;
+  height: auto;
+  background: none;
+  font: 500 11px/24px var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--blueprint-ink);
+}
+
+.pc-doc > #further-reading + ul a[href] {
+  display: block;
+  font: 600 16px/24px var(--font-sans);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.pc-doc > #further-reading + ul a[href]:hover {
+  color: var(--blueprint-ink);
+}
+
+/* the whole row lights up under the pointer, so the whole row is the link */
+.pc-doc > #further-reading + ul a[href]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.pc-doc > #further-reading + ul a[href]::after {
+  position: absolute;
+  right: 12px;
+  top: 20px;
+  width: 9px;
+  height: 9px;
+  margin: 0;
+  background: var(--blueprint-ink);
+}

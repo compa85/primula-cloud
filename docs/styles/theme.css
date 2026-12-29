@@ -1,0 +1,92 @@
+/* The design system mapped to the variables of Fumadocs UI and Tailwind.
+   https://www.fumadocs.dev/docs/ui/theme */
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@theme {
+  /* sharp corners, and borders instead of shadows */
+  --radius-xs: 0px;
+  --radius-sm: 2px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --shadow-lg: 0 0 #0000;
+  --shadow-xl: 0 0 #0000;
+  --shadow-2xl: 0 0 #0000;
+
+  --color-fd-background: var(--paper);
+  --color-fd-foreground: var(--ink);
+  --color-fd-muted: var(--paper-sunken);
+  --color-fd-muted-foreground: var(--ink-muted);
+  --color-fd-popover: var(--paper-raised);
+  --color-fd-popover-foreground: var(--ink);
+  --color-fd-card: var(--paper-raised);
+  --color-fd-card-foreground: var(--ink);
+  --color-fd-border: var(--line);
+  --color-fd-primary: var(--blueprint-ink);
+  --color-fd-primary-foreground: var(--on-blueprint);
+  --color-fd-secondary: var(--paper-sunken);
+  --color-fd-secondary-foreground: var(--ink);
+  --color-fd-accent: var(--paper-hover);
+  --color-fd-accent-foreground: var(--ink);
+  --color-fd-ring: var(--blueprint-ink);
+
+  --color-fd-info: var(--blueprint-ink);
+  --color-fd-idea: var(--signal-warn);
+  --color-fd-warning: var(--signal-warn);
+  --color-fd-error: var(--signal-danger);
+  --color-fd-success: var(--signal-ok);
+  --color-fd-diff-add: color-mix(in srgb, var(--signal-ok) 12%, transparent);
+  --color-fd-diff-add-symbol: var(--signal-ok);
+  --color-fd-diff-remove: color-mix(in srgb, var(--signal-danger) 12%, transparent);
+  --color-fd-diff-remove-symbol: var(--signal-danger);
+}
+
+/* the preset redefines these colors in .dark, so they have to be repeated */
+.dark {
+  --color-fd-background: var(--paper);
+  --color-fd-foreground: var(--ink);
+  --color-fd-muted: var(--paper-sunken);
+  --color-fd-muted-foreground: var(--ink-muted);
+  --color-fd-popover: var(--paper-raised);
+  --color-fd-popover-foreground: var(--ink);
+  --color-fd-card: var(--paper-raised);
+  --color-fd-card-foreground: var(--ink);
+  --color-fd-border: var(--line);
+  --color-fd-primary: var(--blueprint-ink);
+  --color-fd-primary-foreground: var(--paper);
+  --color-fd-secondary: var(--paper-sunken);
+  --color-fd-secondary-foreground: var(--ink);
+  --color-fd-accent: var(--paper-hover);
+  --color-fd-accent-foreground: var(--ink);
+  --color-fd-ring: var(--blueprint-ink);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--blueprint-ink);
+    outline-offset: 2px;
+  }
+
+  /* Tailwind 4 leaves the default cursor on buttons:
+     https://tailwindcss.com/docs/upgrade-guide#buttons-use-the-default-cursor */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+:root {
+  --fd-layout-width: 1360px;
+}
+
+/* matched words in the search results: https://www.fumadocs.dev/docs/ui/search */
+::highlight(fd-search) {
+  color: var(--blueprint-ink);
+  background-color: var(--blueprint-tint);
+}
